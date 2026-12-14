@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Route Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>College Transport Management</h1>
+    <p>Route Management</p>
+</header>
+
+<div class="container">
+
+    <h2>Add Route Details</h2>
+
+    <form method="POST" action="/routes">
+
+        <input type="text" name="route_name"
+               placeholder="Route Name" required>
+
+        <input type="text" name="starting_point"
+               placeholder="Starting Point" required>
+
+        <input type="text" name="destination"
+               placeholder="Destination" required>
+
+        <input type="text" name="stops"
+               placeholder="Stops (separate with commas)">
+
+        <button type="submit">Add Route</button>
+
+    </form>
+
+    <h2>Route Details</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Route Name</th>
+            <th>Starting Point</th>
+            <th>Destination</th>
+            <th>Stops</th>
+            <th>Action</th>
+        </tr>
+
+        {% for route in routes %}
+        <tr>
+            <td>{{ route[0] }}</td>
+            <td>{{ route[1] }}</td>
+            <td>{{ route[2] }}</td>
+            <td>{{ route[3] }}</td>
+            <td>{{ route[4] }}</td>
+
+            <td>
+                <a href="/edit_route/{{ route[0] }}">Edit</a>
+
+                <form method="POST"
+                      action="/delete_route/{{ route[0] }}"
+                      onsubmit="return confirm('Delete this route?');">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <p><a href="/admin">Back to Admin Dashboard</a></p>
+
+</div>
+
+</body>
+</html>

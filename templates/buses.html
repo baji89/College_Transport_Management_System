@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bus Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>College Transport Management</h1>
+    <p>Bus Management</p>
+</header>
+
+<div class="container">
+
+    <h2>Add Bus Details</h2>
+
+    <form method="POST" action="/buses">
+
+        <input type="text" name="bus_number"
+               placeholder="Bus Number" required>
+
+        <input type="text" name="bus_name"
+               placeholder="Bus Name" required>
+
+        <input type="number" name="capacity"
+               placeholder="Bus Capacity" min="1" required>
+
+        <input type="text" name="driver_name"
+               placeholder="Driver Name" required>
+
+        <input type="text" name="driver_phone"
+               placeholder="Driver Phone">
+
+        <button type="submit">Add Bus</button>
+
+    </form>
+
+    <h2>Bus Details</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Bus Number</th>
+            <th>Bus Name</th>
+            <th>Capacity</th>
+            <th>Driver Name</th>
+            <th>Driver Phone</th>
+            <th>Action</th>
+        </tr>
+
+        {% for bus in buses %}
+        <tr>
+            <td>{{ bus[0] }}</td>
+            <td>{{ bus[1] }}</td>
+            <td>{{ bus[2] }}</td>
+            <td>{{ bus[3] }}</td>
+            <td>{{ bus[4] }}</td>
+            <td>{{ bus[5] }}</td>
+
+            <td>
+                <a href="/edit_bus/{{ bus[0] }}">Edit</a>
+
+                <form method="POST"
+                      action="/delete_bus/{{ bus[0] }}"
+                      onsubmit="return confirm('Are you sure you want to delete this bus?');">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="/admin">Back to Admin Dashboard</a></p>
+
+</div>
+
+</body>
+</html>
+

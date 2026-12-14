@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>College Transport Management</h1>
+    <p>Admin Dashboard</p>
+</header>
+
+<div class="container">
+    <h2>Welcome, Administrator!</h2>
+    <p>Select a section to manage college transportation.</p>
+
+    <div class="card">
+        <h2>Student Management</h2>
+        <p>Add and manage student details.</p>
+        <a href="/students">
+            <button>Manage Students</button>
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>Bus Management</h2>
+        <p>View and manage college buses.</p>
+        <a href="/buses">
+            <button>Manage Buses</button>
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>Driver Management</h2>
+        <p>Manage driver information.</p>
+        <a href="/drivers">
+            <button>Manage Drivers</button>
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>Route Management</h2>
+        <p>Manage bus routes and stops.</p>
+        <a href="/routes">
+            <button>Manage Routes</button>
+        </a>
+    </div>
+
+    <p><a href="/">Back to Home</a></p>
+</div>
+
+</body>
+</html>
